@@ -1,7 +1,17 @@
-## Robot Package Template
+# Articubot One · Navigation around a fixed obstacle
 
-This is a GitHub template. You can make your own copy by clicking the green "Use this template" button.
+I placed a block between a differential-drive robot and a goal three metres away. The first run stopped 16.2 cm short, just outside the 15 cm test limit. After I tightened the controller tolerance, the robot reached all three goals in Gazebo.
 
-It is recommended that you keep the repo/package name the same, but if you do change it, ensure you do a "Find all" using your IDE (or the built-in GitHub IDE by hitting the `.` key) and rename all instances of `my_bot` to whatever your project's name is.
+![Three measured trajectories around a rectangular obstacle, with final errors of 8.6, 8.1 and 6.1 centimetres](bench/routes.svg)
 
-Note that each directory currently has at least one file in it to ensure that git tracks the files (and, consequently, that a fresh clone has direcctories present for CMake to find). These example files can be removed if required (and the directories can be removed if `CMakeLists.txt` is adjusted accordingly).
+The dashed line shows the NavFn plan. The solid line follows the chassis in Gazebo. Each grid square measures half a metre. The smallest sampled clearance after accounting for the footprint was 53 cm.
+
+## Check the tracks
+
+Run `python3 bench/routes.py` from the repository root to check the final positions and redraw the chart from the three saved runs. Python 3.9 or newer is enough.
+
+The robot had a known map and ground-truth odometry. The test covers planning and tracking around one fixed block. Localization drift and moving obstacles need separate tests.
+
+[Reproduce the ROS 2 and Nav2 experiment](NAVIGATION.md) · [Controller settings](config/nav_lab.yaml) · [Simulation world](worlds/bench.sdf)
+
+The package layout comes from the Robot Package Template. See the [original license](LICENSE.md).
