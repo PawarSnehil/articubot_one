@@ -2,6 +2,12 @@
 
 I placed a block between a differential-drive robot and a goal three metres away. The first run stopped 16.2 cm short, just outside the 15 cm test limit. After I tightened the controller tolerance, the robot reached all three goals in Gazebo.
 
+![Articubot navigating around a fixed block toward the centre goal](bench/centre-route.jpg)
+
+*Blender illustration of the centre run. The green line follows the recorded trajectory. The orange ring marks the destination.*
+
+## Planned and measured paths
+
 ![Three measured trajectories around a rectangular obstacle, with final errors of 8.6, 8.1 and 6.1 centimetres](bench/routes.svg)
 
 The dashed line shows the NavFn plan. The solid line follows the chassis in Gazebo. Each grid square measures half a metre. The smallest sampled clearance after accounting for the footprint was 53 cm.
